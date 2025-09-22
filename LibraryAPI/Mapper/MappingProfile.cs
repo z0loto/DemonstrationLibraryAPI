@@ -8,5 +8,6 @@ public class MappingProfile:Profile
     public MappingProfile()
     {
         CreateMap<Book, Answer.Book>();
+        CreateMap<Answer.Book, Book>();
     }
 }
