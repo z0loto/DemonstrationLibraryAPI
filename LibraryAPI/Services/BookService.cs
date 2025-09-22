@@ -20,14 +20,13 @@ namespace LibraryAPI.Services
             IQueryable<Book> books = null;
             if (sortSettings.Genre != string.Empty || sortSettings.Author != string.Empty)
             {
-                books = _context.Book.Where(x => EF.Functions.ILike(x.Author, $"%{sortSettings.Author}%")
-                                                 && EF.Functions.ILike(x.Genre, $"%{sortSettings.Genre}%"))
+                books = _context.Book
+                    .Where(x => EF.Functions.ILike(x.Author, $"%{sortSettings.Author}%") 
+                                && EF.Functions.ILike(x.Genre, $"%{sortSettings.Genre}%"))
                     .OrderBy(ss => ss.Id);
-                //.Select(b => _mapper.Map<Answer.Book>(b));
             }
             
             books = books == null ? _context.Book.Where(b => b.Pages > sortSettings.Pages).OrderBy(ss=>ss.Id)
-                //.Select(b => _mapper.Map<Answer.Book>(b))
                  : books.Where(b => b.Pages > sortSettings.Pages);
             var sortedBooks = books.Where(b=>b.Pages>sortSettings.Pages);
 
